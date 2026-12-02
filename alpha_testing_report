@@ -1,0 +1,45 @@
+Alpha testing report
+
+
+- Video: AVirat 
+- Frames processed: 2 to 150 (frame 1 is the starting background)
+- Threshold (lambda): 30, same for every run
+- Alpha values: 0, 0.01, 0.05, 0.1, 0.5, 1
+- Saved masks: frames 100, 110, 120, 130, 140, 150
+
+
+Observation of different alpha values
+
+alpha = 0
+- Background never updates, so every mask is compared with frame 1.
+- Noisiest result. Foliage across the top and top right is shown in
+  every frame.
+
+alpha = 0.01
+- Less foliage noise than alpha = 0.
+- The same two blobs persist, so the background is still slow to absorb
+  stopped objects
+
+
+alpha = 0.05
+- Mostly clean. Moving people appear as compact, mostly filled blobs.
+- The persistent blobs are gone, so they were absorbed into the background.
+- A few small specks remain, such as near the top center.
+
+alpha = 0.1
+- Very similar to 0.05, perhaps slightly sparser.
+
+alpha = 0.5
+- Figures are mostly outlines with speckled interiors.
+
+alpha = 1
+- Nearly identical to 0.5 but slightly more fragmented. Only the edges of
+  moving objects show.
+
+
+Conclusion:
+- Noise and foliage: decreases as alpha increases.
+- Stopped objects: kept at low alpha, absorbed at high alpha. This is the
+  downside of high alpha, since a person who stops walking disappears.
+- Moving objects: blobs at alpha 0.05 to 0.1 and outlines at
+  0.5 to 1.
