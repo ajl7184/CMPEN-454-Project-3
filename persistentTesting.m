@@ -2,7 +2,7 @@
 % Test script for persistentFrameDifferencing.m 
 
 % setting stuff
-dirstring = "C:\Users\sidga\Downloads\CMPEN-454-Project-3-main\DataSets\walk";
+dirstring = fullfile("DataSets", "walk"); % relative path now
 threshold = 30; % lambda
 gamma = 20; % try 10, 50, 255 for the report
 numFrames = 100; % how many frames to process
