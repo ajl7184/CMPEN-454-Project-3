@@ -2,11 +2,11 @@
 % Test script for persistentFrameDifferencing.m 
 
 % setting stuff
-dirstring = fullfile("DataSets", "walk"); % relative path now
+dirstring = fullfile("DataSets","ADeerBackyard"); % relative path now
 threshold = 30; % lambda
-gamma = 20; % try 10, 50, 255 for the report
-numFrames = 100; % how many frames to process
-saveFrames = [60 75 90]; % frames to save as PNGs
+if ~exist('gamma', 'var'), gamma = 20; end % set gamma in the Command Window to override % try 10, 50, 255 for the report
+numFrames = 580; % how many frames to process
+saveFrames = [570 575 580]; % frames to save as PNGs
 outputFolder = "gamma_testing"; % saved PNGs go here instead of main
 % create the output folder if it doesn't exist yet
 if ~exist(outputFolder, 'dir')
